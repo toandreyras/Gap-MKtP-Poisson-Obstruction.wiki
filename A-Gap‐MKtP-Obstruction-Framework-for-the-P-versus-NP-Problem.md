@@ -16,7 +16,7 @@ $$
 \begin{flalign}
 & \Phi_\oplus(f) = \max\limits_{\substack{V \subset \mathbb{F}_2^n \\ \text{codim}(V) = k}} \left\lbrace \log_2 \sum\limits_{\alpha \in V^\bot} \bigl| \widehat{f}(\alpha) \bigr| \right\rbrace, \quad k = \Theta(\log N), && \text{(1.4)} \\
 & \Delta_{\text{adj}}(f) = \text{Ent}_{\text{Spec}}(f) - \log_2 \Phi_\oplus(f) = -\sum\limits_{\alpha \in \mathbb{F}_2^n} \widehat{f}(\alpha)^2 \log_2 \left( \widehat{f}(\alpha)^2 \right) - \log_2 \Phi_\oplus(f), && \text{(1.5)} \\
-& \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \implies \text{Gap-MKtP} \notin U_2\text{-Formula}\text{-}\oplus[N^{1+\epsilon}] \implies \text{EXP} \not\subseteq \text{NC}^1/\text{poly}, && \text{(1.6)} \\
+& \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \implies \text{Gap-MKtP} \notin U_2\text{-Formula}\text{-}\oplus[N^{1+\epsilon}] \implies \text{EXP} \not\subseteq \text{NC}^1/\text{poly} \implies \mathbf{P \neq NP}, && \text{(1.6)} \\
 & L_{U_2\oplus}(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \iff \left( \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \;\lor\; \Delta_{\text{adj}}(\text{Gap-MKtP}) = \Omega(\log^2 N) \right), && \text{(1.7)} \\
 \end {flalign} 
 $$
