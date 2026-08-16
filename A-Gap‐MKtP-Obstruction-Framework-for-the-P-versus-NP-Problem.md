@@ -4,21 +4,19 @@ The theoretical framework of the proof overcomes classical cryptographic and log
 This system of equations is used to solve the problem:
 
 $$
-\begin{flalign}
-& \mathcal Kt(x) = \min\limits_{M, a, t} \Big({\vert{}M\vert{} + \vert{}a\vert{} + \lceil \log_2 t \rceil \;\Big\vert{}\; M(a) = x \text{ in } t \text{ steps} \Big\)}, & \text{(1.1)} \\  
-& \text {Gap-MKtP} {[s_1(N),s_2(N)]}(x) = \begin{cases} 1, & \text{if } Kt(x) \le s_1(N), \\ 
-0, & \text{if } Kt(x) \ge s_2(N), \\ 
-*, & \text{otherwise (gap promise)}, \end{cases} & \text{(1.2)} \\ 
-& L_{U_2\oplus}^{\text{direct}}(\text{Gap-MKtP}) = \max\limits_{\mathcal{P} \in \Pi_m} \sum\limits_{i=1}^m \log_2 \big\vert{} \mathcal{S}_{V_i}(\text{Gap-MKtP}) \big\vert{} \le c_0 N \log_2 N \ll N^{1+\epsilon} & \text{(1.3)} \\
-\end {flalign} 
-$$
-$$
-\begin{flalign}
-& \Phi_\oplus(f) = \max\limits_{\substack{V \subset \mathbb{F}_2^n \\ \text{codim}(V) = k}} \left\lbrace \log_2 \sum\limits_{\alpha \in V^\bot} \bigl| \widehat{f}(\alpha) \bigr| \right\rbrace, \quad k = \Theta(\log N), && \text{(1.4)} \\
-& \Delta_{\text{adj}}(f) = \text{Ent}_{\text{Spec}}(f) - \log_2 \Phi_\oplus(f) = -\sum\limits_{\alpha \in \mathbb{F}_2^n} \widehat{f}(\alpha)^2 \log_2 \left( \widehat{f}(\alpha)^2 \right) - \log_2 \Phi_\oplus(f), && \text{(1.5)} \\
-& \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \implies \text{Gap-MKtP} \notin U_2\text{-Formula}\text{-}\oplus[N^{1+\epsilon}] \implies \text{EXP} \not\subseteq \text{NC}^1/\text{poly} \implies \mathbf{P \neq NP}, && \text{(1.6)} \\
-& L_{U_2\oplus}(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \iff \left( \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \;\lor\; \Delta_{\text{adj}}(\text{Gap-MKtP}) = \Omega(\log^2 N) \right), && \text{(1.7)} \\
-\end {flalign} 
+\begin{aligned}
+& Kt(x) = \min \left\lbrace |M| + |a| + \lceil \log_2 t \rceil \mid M(a) = x \text{ in } t \text{ steps} \right\rbrace && (1.1)\\
+& \text{Gap-MKtP}_{s_1, s_2} = \mathbf{1}[Kt(x) \le s_1] - \mathbf{1}[Kt(x) \ge s_2] + * && (1.2)\\
+& L_{U_2\oplus}^{\text{direct}}(\text{Gap-MKtP}) \le c_0 N \log_2 N \ll N^{1+\epsilon} && (1.3)\\
+& \text {Let } V(A, b) = \lbrace x \in \mathbb{F}_2^n \mid A x = b \rbrace, \ \text{Im}(A^T) = V^\bot, \ A x_0 = b && (1.4a)\\
+& \widehat{f|_V}(\alpha) = \sum\limits_{\gamma \in \text{Im}(A^T)} \widehat{f}(\alpha \oplus \gamma) (-1)^{\gamma \cdot x_0} \quad \text{(Poisson Phase Shift)} && (1.4b)\\
+& \Phi_\oplus(f) = \max\limits_{A \in \mathbb{F}_2^{k \times n}, b \in \mathbb{F}_2^k} \left\lbrace \log_2 \sum\limits_{\alpha \in \mathbb{F}_2^n / \text{Im}(A^T)} \left| \widehat{f|_V}(\alpha) \right| \right\rbrace, \quad k = \Theta(\log N) && (1.4c)\\
+& \Delta_{\text{adj}}(f) = -\sum\limits_{\alpha} \widehat{f|_V}(\alpha)^2 \log_2 \big( \widehat{f|_V}(\alpha)^2 \big) - \log_2 \Phi_\oplus(f) && (1.5)\\
+& \mathbb{E}_{A, b} \left[ \max \big( \Phi_\oplus(f|_V(A,b)), \Delta_{\text{adj}}(f|_V(A,b)) \big) \right] \le \mathcal{O}(2^{-\Gamma k}) \cdot L_{U_2\oplus}(f) && (1.6)\\
+& \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \implies \text{Gap-MKtP} \notin U_2\text{-Formula-}\oplus[N^{1+\epsilon}] \implies \mathbf{P \neq NP} && (1.7)\\
+& L_{U_2\oplus}(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \iff && \\
+& \qquad \iff \Big( \mathbb{E}_{A,b} [\Phi_\oplus(\text{Gap-MKtP}|_V)] = \Omega(N^{1+\epsilon}) \ \lor \ \mathbb{E}_{A,b} [\Delta_{\text{adj}}(\text{Gap-MKtP}|_V)] = \Omega(\log^2 N) \Big) && (1.8)
+\end{aligned}
 $$
 
 #NPNproblem #MKtP #ClayMath
