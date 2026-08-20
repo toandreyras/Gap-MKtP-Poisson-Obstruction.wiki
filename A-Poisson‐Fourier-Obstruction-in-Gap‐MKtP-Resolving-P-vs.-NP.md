@@ -7,23 +7,27 @@ This system of equations is used to solve the problem:
 
 $$
 \begin{aligned}
-& Kt(x) = \min\limits_{M, a, t} \{ |M| + |a| + \lceil \log_2 t \rceil \mid M(a) = x \text{ in } t \text{ steps} \} & (1.1) \\  
-& \text{Gap-MKtP}_{s_1(N), s_2(N)} = \begin{cases} 1, & \text{if } Kt(x) \le s_1(N), \\ 
-0, & \text{if } Kt(x) \ge s_2(N), \\ 
-*, & \text{otherwise (gap promise)}, \end{cases} & (1.2) \\  
-& L_{U_2\oplus}^{\text{direct}}(\text{Gap-MKtP}) = \max\limits_{\mathcal{P} \in \Pi_m} \sum\limits_{i=1}^m \log_2 | \mathcal{S}_{V_i}(\text{Gap-MKtP}) | \le c_0 N \log_2 N \ll N^{1+\epsilon} & (1.3) \\  
-& \text{Let } V(A, b) = \{ x \in \mathbb{F}_2^n \mid A x = b \}, \quad \text{Im}(A^T) = V^\bot, \quad A x_0 = b & \text{(1.4a)}\\  
-& \widehat{f|_V}(\alpha) = \sum\limits_{\gamma \in \text{Im}(A^T)} \widehat{f}(\alpha \oplus \gamma) (-1)^{\gamma \cdot x_0} \quad \text{(Boolean poisson phase shift)} & \text{(1.4b)}\\  
-& \Pr\limits_{\alpha \sim \mathbb{F}_2^n} [ | \widehat{\text{Gap-MKtP}}(\alpha) | \ge \frac{\delta}{2^{n/2}} ] \ge 1 - e^{-\Omega(n^\epsilon)} \quad \text{(Fourier anti-concentration)} & \text{(1.4c)}\\  
-& \Phi_\oplus(f) = \max\limits_{A \in \mathbb{F}_2^{k \times n}, b \in \mathbb{F}_2^k} \left\lbrace \log_2 \sum\limits_{\alpha \in \mathbb{F}_2^n / \text{Im}(A^T)} \left| \widehat{f|_V}(\alpha) \right| \right\rbrace, \quad k = \Theta(\log N) & (1.4d)\\
-& \Delta_{\text{adj}}(f) = \text{Ent}_{\text{Spec}}(f) - \log_2 \Phi_\oplus(f) = -\sum\limits_{\alpha \in \mathbb{F}_2^n} \widehat{f|_V}(\alpha)^2 \log_2 ( \widehat{f|_V}(\alpha)^2 ) - \log_2 \Phi_\oplus(f) & (1.5) \\  
-& \mathbb{E}_{A, b} [ \max ( \Phi_\oplus(f|_{V(A,b)}), \Delta_{\text{adj}}(f|_{V(A,b)}) ) ] \le \mathcal{O}(2^{-\Gamma k}) \cdot L_{U_2\oplus}(f) \quad \text{(Spectral shrinkage)} & (1.6) \\  
-& \Phi_\oplus(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \implies \text{Gap-MKtP} \notin U_2\text{-Formula-}\oplus[N^{1+\epsilon}] \implies \nonumber \\  
-& \quad \implies \text{EXP} \not\subseteq \text{NC}^1/\text{poly} \implies \mathbf{P \neq NP} & (1.7) \\  
-& L_{U_2\oplus}(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \iff \nonumber \\  
-& \quad \iff ( \mathbb{E}_{A,b} [\Phi_\oplus(\text{Gap-MKtP}|_V)] = \Omega(N^{1+\epsilon}) \lor \mathbb{E}_{A,b} [\Delta_{\text{adj}}(\text{Gap-MKtP}|_V)] = \Omega(\log^2 N) ) & (1.8) 
+& Kt(x) = \min\limits_{M, a, t} \{ |M| + |a| + \lceil \log_2 t \rceil \mid M(a) = x \text{ in } t \text{ steps} \} && (1.1)\\  
+& \text{Gap-MKtP}_{s_1(N), s_2(N)} = \begin{cases} 
+1, & \text{if } Kt(x) \le s_1(N), \\ 
+0, & \text{if} Kt(x) \ge s_2(N), \\ 
+*, & \text{otherwise(gap promise)}, 
+\end{cases} &&\text(1.2)\\
+& L_{U_2\oplus}^{\text{direct}}(\text{Gap-MKtP}) = \max_{\mathcal{P} \in \Pi_m} \sum_{i=1}^m \log_2 \left| \mathcal{S}_{V_i}(\text{Gap-MKtP}) \right| \le c_0 N \log_2 N \ll N^{1+\epsilon} &&\text(1.3)\\
+& \text{Let } V(A, b) = \{ x \in \mathbb{F}_2^n \mid A x = b \}, \quad \text{Im}(A^T) = V^\bot, \quad \text{rank}(A) = k &&\text(1.4a)\\
+& \widehat{f|_V}(\alpha) = 2^{-k} \sum_{\gamma \in \text{Im}(A^T)} \widehat{f}(\alpha \oplus \gamma) (-1)^{\gamma \cdot x_0} \quad \text{(Normalized poisson shift)} &&\text(1.4b)\\
+&\Pr_{\alpha \sim \mathbb{F}_2^n} \left[ \left| \widehat{\text{Gap-MKtP}}(\alpha) \right| \ge \frac{\delta}{2^{n/2}} \right] \ge 1 - e^{-\Omega(n^\epsilon)} \quad \text{(Fourier anti-concentration)} &&\text(1.4c)\\
+&\Phi_\oplus(f|_V) = \log_2 \sum_{\alpha \in \mathbb{F}_2^n / \text{Im}(A^T)} \left| \widehat{f|_V}(\alpha) \right| &&\text(1.4d)\\
+& \text{Let } \mathcal{E}_V = \sum_{\alpha} \widehat{f|_V}(\alpha)^2. \quad H_{\text{spec}}(f|_V) = -\sum_{\alpha} \left( \frac{\widehat{f|_V}(\alpha)^2}{\mathcal{E}_V} \right) \log_2 \left( \frac{\widehat{f|_V}(\alpha)^2}{\mathcal{E}_V} \right) &&\text(1.5a)\\
+&\Delta_{\text{adj}}(f|_V) = H_{\text{spec}}(f|_V) - \Phi_\oplus(f|_V) \quad \text{(Adjoint spectral gap)} &&\text(1.5b)\\
+&\mathbb{E}_{V(A,b)} \left[ \max \left( \Phi_\oplus(f|_V), \Delta_{\text{adj}}(f|_V) \right) \right] \le \mathcal{O}(2^{-\Gamma k}) \cdot L_{U_2\oplus}(f) \quad \text{(Spectral shrinkage)} &&\text(1.6)\\
+& \max_{V} \left( \Phi_\oplus(\text{Gap-MKtP}|_V) \right) = \Omega(N^{1+\epsilon}) \implies \text{Gap-MKtP} \notin U_2\text{-Formula-}\oplus[N^{1+\epsilon}] \implies \\
+& \implies \text{EXP} \not\subseteq \text{NC}^1/\text{poly} \implies \mathbf{P \neq NP} &&\text(1.7)\\
+& L_{U_2\oplus}(\text{Gap-MKtP}) = \Omega(N^{1+\epsilon}) \iff \\
+& \iff \Pr_{V(A,b)} \left[ \Phi_\oplus(\text{Gap-MKtP}|_V) = \Omega(N^{1+\epsilon}) \lor \Delta_{\text{adj}}(\text{Gap-MKtP}|_V) = \Omega(\log^2 N) \right] \ge \mu &&\text(1.8)\\
 \end{aligned}
 $$
+
 
 #PvsNPproblem⁠ #GapMKtP⁠ #HardnessMagnification⁠ #⁠PoissonFourierPhaseShift⁠ #⁠SpectralShrinkageLemm #NPNproblem #MKtP #ClayMath
 
