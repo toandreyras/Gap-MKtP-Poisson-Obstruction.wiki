@@ -1,3 +1,5 @@
+### UPD: The pre-proof is hereby withdrawn as false.
+
 This project establishes a formal mathematical separation of computational complexity classes (the non-uniform $P \neq NP$ separation, asymptotically stated as $\text{EXP} \not\subseteq \text{NC}^1/\text{poly}$) via Hardness Magnification applied to the meta-computational promise problem of Levin's time-bounded Kolmogorov complexity ($\text{Gap-MKtP}$).
 Classical combinatorial lower-bound techniques are fundamentally restricted by a subfunction entropy deficit, yielding a trivial barrier of O($N \log N$). To overcome this obstruction, we introduce the Affine Wiener-Nechiporuk Spectral Lift ($\Phi_\oplus$) alongside a novel Probabilistic Spectral Shrinkage Lemma. By explicitly unpacking affine projections via the Boolean Poisson-Fourier Phase Shift Law, we map the dual subspace $\text{Im}(A^T)$ and phase modulators $(-1)^{\gamma \cdot x_0}$ to rigorously track Fourier coefficient aliasing.
 We resolve the epistemic non-injectivity problem (kernel semantic collapse) by constructing a Galois-adjoint functor pair ($\mathcal{F} \dashv \mathcal{G}$), where destructive interference (phase cancellation) is explicitly quantified by an adjoint spectral gap ($\Delta_{\text{adj}}$) derived from Fourier-Entropy-Influence inequalities. We prove that the expected survival of this gap under random affine restrictions, $`\mathbb{E}_{A,b} [\max(\Phi \oplus X, \Delta_{\text{adj}})] = \Omega(N^{1+\epsilon})`$, triggers a magnification phase transition. This framework rigorously bypasses the Razborov-Rudich Natural Proofs barrier, as well as relativization and algebrization obstacles.
@@ -29,7 +31,7 @@ $$
 $$
 
 
-#PvsNPproblem⁠ #GapMKtP⁠ #HardnessMagnification⁠ #⁠PoissonFourierPhaseShift⁠ #⁠SpectralShrinkageLemm #NPNproblem #MKtP #ClayMath
+#PvsNPproblem⁠ #GapMKtP⁠ #HardnessMagnification⁠ #⁠PoissonFourierPhaseShift⁠ #⁠SpectralShrinkageLemm #PNPproblem #MKtP #ClayMath
 
 ## Licensing
 The source code and mathematical formulas in this repository are licensed under the MIT License. 
